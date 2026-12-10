@@ -1,0 +1,5 @@
+# Tâche Cron cPanel (Cron Jobs > Add New Cron Job), toutes les 5 minutes.
+# Sur le serveur Arvixe (EasyApache 4), PHP 8.3 CLI est en /opt/cpanel/ea-php83/root/usr/bin/php :
+# le vérifier dans Terminal avec `/opt/cpanel/ea-php83/root/usr/bin/php -v`.
+# Sur le compte ACS, le dossier personnel est /home3/assureur (vérifier avec `echo $HOME`).
+*/5 * * * * /opt/cpanel/ea-php83/root/usr/bin/php /home3/assureur/acs-digital/artisan schedule:run >> /home3/assureur/acs-digital/storage/logs/cron.log 2>&1
