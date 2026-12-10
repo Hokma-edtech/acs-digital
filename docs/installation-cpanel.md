@@ -15,6 +15,8 @@ Ce guide suit la section 14 bis du DAT. Ne jamais transmettre les identifiants c
 
 Si PHP 8.3 n'est pas disponible, ne pas installer : demander la mise à jour à l'hébergeur.
 
+Constat du 10/12/2026 sur le compte ACS : PHP 8.3 (ea-php83) est disponible et c'est la version système par défaut ; les domaines existants restent en 8.2 et ne doivent pas être modifiés. MySQL : Percona Server 5.7.23, utf8mb4 (compatible). La base existante `acs` n'est pas réutilisée : créer une base dédiée.
+
 ## 2. Construire le ZIP (sur un poste, pas sur le serveur)
 
 ```bash
@@ -32,14 +34,16 @@ Le ZIP (`dist/acs-digital-<version>.zip`) contient `vendor/` et `public/build/`,
 1. *File Manager* : téléverser le ZIP dans le dossier personnel et l'extraire dans `~/acs-digital`.
 2. *Domains / Subdomains* : créer `erp.acs.ci` avec pour racine **`acs-digital/public`**.
 3. Si cPanel impose une racine sous `public_html` : copier uniquement le contenu de `~/acs-digital/public` dans ce dossier, puis remplacer son `index.php` par `deploy/cpanel/public_html-index.php`.
-4. *SSL/TLS Status* : activer AutoSSL pour le sous-domaine.
+4. *MultiPHP Manager* : régler `erp.acs.ci` sur **PHP 8.3 (ea-php83)** explicitement (et non « inherit »), sans toucher aux autres domaines.
+5. *SSL/TLS Status* : activer AutoSSL pour le sous-domaine.
 
 ## 5. Configuration
 
-Créer `~/acs-digital/.env` à partir de `deploy/cpanel/env.production.example` (APP_DEBUG=false, identifiants de base, SMTP). Puis dans *Terminal* :
+Créer `~/acs-digital/.env` à partir de `deploy/cpanel/env.production.example` (APP_DEBUG=false, identifiants de base, SMTP). Puis dans *Terminal* (le `php` par défaut du Terminal peut différer : utiliser le binaire 8.3) :
 
 ```bash
 cd ~/acs-digital
+alias php=/opt/cpanel/ea-php83/root/usr/bin/php && php -v
 php artisan key:generate --force
 php artisan migrate --force
 php artisan db:seed --force          # rôles et branches uniquement
