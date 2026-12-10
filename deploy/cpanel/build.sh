@@ -16,7 +16,9 @@ git -C "$ROOT" archive --format=tar HEAD | tar -x -C "$WORK"
 
 cd "$WORK"
 echo "→ Dépendances PHP de production"
-composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress
+# Paquets éventuellement installés depuis les sources : retirer les dépôts git embarqués.
+find vendor -type d \( -name .git -o -name .github \) -prune -exec rm -rf {} +
 echo "→ Assets (Vite) compilés localement : aucun Node.js en production"
 npm ci --no-audit --no-fund
 npm run build
