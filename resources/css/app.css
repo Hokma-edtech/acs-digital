@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --color-nuit: #102840;
+    --color-bleu: #244C79;
+    --color-petrole: #0D9488;
+    --color-fond: #F5F7FA;
+    --color-vigilance: #D97706;
+    --color-alerte: #DC2626;
+}
+
+@layer components {
+    .btn { @apply inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-bleu focus-visible:ring-offset-2 disabled:opacity-50; }
+    .btn-primary { @apply inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-bleu focus-visible:ring-offset-2 disabled:opacity-50 bg-bleu text-white hover:bg-nuit; }
+    .btn-success { @apply inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-bleu focus-visible:ring-offset-2 disabled:opacity-50 bg-petrole text-white hover:brightness-95; }
+    .btn-secondary { @apply inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-bleu focus-visible:ring-offset-2 disabled:opacity-50 border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
+    .btn-danger { @apply inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-bleu focus-visible:ring-offset-2 disabled:opacity-50 bg-alerte text-white hover:brightness-95; }
+    .card { @apply rounded-lg border border-slate-200 bg-white p-5 shadow-sm; }
+    .label { @apply mb-1 block text-sm font-medium text-slate-700; }
+    .input { @apply block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-bleu focus:ring-1 focus:ring-bleu focus:outline-none; }
+    .table { @apply min-w-full divide-y divide-slate-200 text-sm; }
+    .table th { @apply bg-slate-50 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-600; }
+    .table td { @apply px-3 py-2 align-top text-slate-800; }
+    .table tbody tr { @apply hover:bg-slate-50; }
+    .badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium; }
+    .amount { @apply text-right tabular-nums whitespace-nowrap; }
+}

@@ -1,0 +1,4 @@
+# Tâche Cron cPanel (Cron Jobs > Add New Cron Job), toutes les 5 minutes.
+# Remplacer /usr/local/bin/php par le chemin PHP CLI vérifié (commande `which php` dans Terminal)
+# et USER par l'utilisateur cPanel.
+*/5 * * * * /usr/local/bin/php /home/USER/acs-digital/artisan schedule:run >> /home/USER/acs-digital/storage/logs/cron.log 2>&1
