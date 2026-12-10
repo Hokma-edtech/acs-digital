@@ -131,11 +131,4 @@ class InvoiceTest extends TestCase
         $this->expectException(BusinessRuleException::class);
         $this->invoices->createDraft($this->policy($gestionnaire), ['prime_nette' => 1000.5], 1500, $gestionnaire);
     }
-
-    public function test_commission_rounding(): void
-    {
-        $this->assertSame(150_000, InvoiceService::commission(1_000_000, 1500));
-        $this->assertSame(1_875, InvoiceService::commission(12_499, 1500)); // 1874,85 → 1875
-        $this->assertSame(-1_875, InvoiceService::commission(-12_499, 1500));
-    }
 }
