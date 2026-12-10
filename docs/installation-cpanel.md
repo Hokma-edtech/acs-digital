@@ -56,7 +56,7 @@ Sans Terminal : demander à l'hébergeur une procédure sécurisée. Ne jamais e
 
 ## 6. Cron
 
-Voir `deploy/cpanel/cron.txt` : `php artisan schedule:run` toutes les 5 minutes (vérification quotidienne de la chaîne d'audit, traitement de la file).
+Voir `deploy/cpanel/cron.txt` : `php artisan schedule:run` toutes les 5 minutes, avec le chemin complet du dossier personnel (`echo $HOME`, ex. `/home3/assureur`) (vérification quotidienne de la chaîne d'audit, traitement de la file).
 
 ## 7. Contrôles après installation
 
